@@ -2,17 +2,13 @@
   DATI DEL NEGOZIO
   Unico file da modificare per prezzi, disponibilità e link.
 
-  Disponibilità automatica: quando il sito è su Netlify e Stripe è collegato,
-  le vendite online vengono contate da sole (funzione netlify/functions/disponibilita.js)
-  e tolte dai numeri qui sotto. Le vendite fatte fuori dal sito (es. su Telegram)
-  vanno tolte a mano da "disponibili".
+  Quando vendi un orologio, togli 1 dalla cassa e 1 dal colore venduti
+  (campo "disponibili"). A 0 il sito mostra "esaurito momentaneamente".
 */
 window.BLINQ = {
   prezzo: 229,
-  rate: 3,
-
-  // Link di pagamento Stripe (Payment Link). Finché è vuoto, il pagamento passa da Telegram.
-  stripeLink: "",
+  // Link di pagamento SumUp da 229 €. Finché è vuoto, gli ordini passano da Telegram.
+  linkPagamento: "",
 
   telegram: "blinqvvs",
   email: "info@blinqvvs.com",

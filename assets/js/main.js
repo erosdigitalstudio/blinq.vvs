@@ -11,7 +11,9 @@
   var T = {
     it: {
       disponibile: "Disponibile", esaurito: "Esaurito momentaneamente", nessuno: "Nessun colore disponibile",
-      acquista: "Acquista", paga: "Paga in modo sicuro", telegram: "Ordina su Telegram",
+      acquista: "Acquista", paga: "Paga", telegram: "Ordina su Telegram",
+      introLink: "Dopo il pagamento mandaci questo messaggio su Telegram, così sappiamo quale orologio spedirti:",
+      introTg: "Gli ordini per ora si chiudono su Telegram. Mandaci questo messaggio:",
       esauritoBtn: "Esaurito momentaneamente", dimostrativa: "Immagine dimostrativa",
       avvisoEsaurito: "Questo modello è finito per ora. Scrivici su Telegram e ti avvisiamo quando torna.",
       messaggio: function (m, c) { return "Ciao! Vorrei blinq " + m + " su GA-2100 " + c.toLowerCase() + "."; },
@@ -19,7 +21,9 @@
     },
     en: {
       disponibile: "Available", esaurito: "Temporarily sold out", nessuno: "No colour available",
-      acquista: "Buy now", paga: "Pay securely", telegram: "Order on Telegram",
+      acquista: "Buy now", paga: "Pay", telegram: "Order on Telegram",
+      introLink: "After paying, send us this message on Telegram so we know which watch to ship:",
+      introTg: "For now, orders are completed on Telegram. Send us this message:",
       esauritoBtn: "Temporarily sold out", dimostrativa: "Demo image",
       avvisoEsaurito: "This model is sold out for now. Message us on Telegram and we'll let you know when it's back.",
       messaggio: function (m, c) { return "Hi! I'd like blinq " + m + " on a " + c.toLowerCase() + " GA-2100."; },
@@ -31,7 +35,6 @@
     var o = { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 };
     return L === "en" ? "€" + n.toLocaleString("en-GB", o) : n.toLocaleString("it-IT", o) + " €";
   };
-  var rata = Math.round((D.prezzo / D.rate) * 100) / 100;
   var tg = "https://t.me/" + D.telegram;
   var nomeColore = function (c) { return D.colori[c] ? D.colori[c][L] : c; };
   var foto = function (k, c, w) { return BASE + "assets/img/combo/" + k + "-" + c + "-" + (w || 1200) + ".webp"; };
@@ -54,7 +57,6 @@
   /* ---------- testi comuni ---------- */
   function testi() {
     $$("[data-prezzo]").forEach(function (el) { el.textContent = euro(D.prezzo); });
-    $$("[data-rata]").forEach(function (el) { el.textContent = euro(rata); });
     $$("[data-telegram]").forEach(function (el) { el.href = tg; });
     $$("[data-telegram-nome]").forEach(function (el) { el.textContent = "@" + D.telegram; });
     $$("[data-email]").forEach(function (el) { el.textContent = D.email; });
@@ -187,17 +189,18 @@
           } else { btn.setAttribute("aria-disabled", "true"); }
         }
         if (paga) {
-          var msg = $("[data-messaggio]", box), tgBox = $("[data-telegram-box]", box);
+          var msg = $("[data-messaggio]", box), tgBox = $("[data-telegram-box]", box), intro = $("[data-intro]", box);
           if (!disponibile) { paga.setAttribute("aria-disabled", "true"); paga.textContent = T.esauritoBtn; if (tgBox) tgBox.hidden = true; }
-          else if (D.stripeLink) {
+          else {
             paga.removeAttribute("aria-disabled");
-            paga.textContent = T.paga + " · " + euro(D.prezzo);
-            paga.href = D.stripeLink + (D.stripeLink.indexOf("?") > -1 ? "&" : "?") + "client_reference_id=" + k + "_" + c;
-            paga.removeAttribute("target");
-            if (tgBox) tgBox.hidden = true;
-          } else {
-            paga.removeAttribute("aria-disabled");
-            paga.textContent = T.telegram; paga.href = tg; paga.target = "_blank"; paga.rel = "noopener";
+            if (D.linkPagamento) {
+              paga.textContent = T.paga + " " + euro(D.prezzo); paga.href = D.linkPagamento;
+              if (intro) intro.textContent = T.introLink;
+            } else {
+              paga.textContent = T.telegram; paga.href = tg;
+              if (intro) intro.textContent = T.introTg;
+            }
+            paga.target = "_blank"; paga.rel = "noopener";
             if (tgBox) tgBox.hidden = false;
             if (msg) msg.textContent = T.messaggio(D.casse[k].nome, nomeC);
           }
