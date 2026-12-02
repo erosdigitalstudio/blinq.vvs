@@ -185,8 +185,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .modelli{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .modello{display:grid;text-decoration:none;background:var(--bianco);color:var(--inchiostro);transition:transform .25s}
 .modello:hover{transform:translateY(-3px)}
-.modello .foto{background:var(--bianco);padding:5% 9%;aspect-ratio:5/4}
-.modello .foto img{width:100%;height:100%;object-fit:contain}
+.modello .foto{background:var(--bianco);padding:0;aspect-ratio:5/4;overflow:hidden}
+.modello .foto img{width:100%;height:100%;object-fit:cover}
 .modello .info{background:var(--inchiostro);color:var(--chiaro);padding:18px 22px;display:grid;gap:4px}
 .modello .riga{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .modello .nome{font-family:var(--display);font-size:1.7rem;letter-spacing:-.02em}
@@ -203,7 +203,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .galleria-principale{background:var(--bianco);aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
 .galleria-principale img{width:100%;height:100%;object-fit:contain;padding:8%}
 .galleria-principale img.piena{object-fit:cover;padding:0}
-.galleria-principale .nota-ill{position:absolute;left:14px;bottom:10px;color:var(--argento)}
+.galleria-principale .nota-ill{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.85);color:var(--inchiostro);padding:3px 10px;border-radius:999px;opacity:1}
+.combinazioni{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.combinazioni a{display:grid;text-decoration:none;background:var(--bianco);border-radius:var(--raggio);overflow:hidden;transition:transform .2s}
+.combinazioni a:hover{transform:translateY(-3px)}
+.combinazioni img{aspect-ratio:1;object-fit:cover;width:100%}
+.combinazioni span{padding:10px 14px;font-size:.9rem;display:flex;justify-content:space-between;gap:8px}
+.combinazioni b{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
+@media (max-width:760px){.combinazioni{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .miniature{display:flex;gap:10px}
 .miniature button{width:84px;aspect-ratio:1;background:var(--bianco);border:1.5px solid var(--linea-c);overflow:hidden}
 .miniature button[aria-pressed="true"]{border-color:var(--inchiostro)}

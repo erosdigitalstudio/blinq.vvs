@@ -85,7 +85,7 @@
         $$(".miniature button", g).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         grande.src = b.dataset.src; grande.alt = b.dataset.alt || "";
         grande.classList.toggle("piena", b.dataset.piena === "1");
-        if (nota) nota.hidden = b.dataset.illustrativa !== "1";
+        if (nota) { nota.hidden = !b.dataset.nota; nota.textContent = b.dataset.nota || ""; }
       });
     });
   });
@@ -108,10 +108,26 @@
       gruppo.appendChild(b);
     });
 
+    var galleria = $("[data-galleria]");
+    var foto = function () {
+      if (!galleria || !scelto) return;
+      var img = $(".galleria-principale img", galleria), nota = $(".galleria-principale .nota-ill", galleria);
+      img.src = "assets/img/combo/" + k + "-" + scelto + "-1200.webp";
+      img.alt = "blinq " + k + " su GA-2100 " + D.colori[scelto].nome.toLowerCase();
+      img.classList.add("piena");
+      if (nota) { nota.hidden = false; nota.textContent = "Immagine dimostrativa"; }
+      var mini = $$(".miniature button", galleria);
+      mini.forEach(function (x, i) { x.setAttribute("aria-pressed", String(i === 0)); });
+      if (mini[0]) {
+        mini[0].dataset.src = img.src; mini[0].dataset.alt = img.alt;
+        mini[0].dataset.piena = "1"; mini[0].dataset.nota = "Immagine dimostrativa";
+        var ti = $("img", mini[0]); ti.src = "assets/img/combo/" + k + "-" + scelto + "-600.webp";
+      }
+    };
     var seleziona = function (b) {
       if (!b || b.getAttribute("aria-disabled") === "true") return;
       $$(".colore", gruppo).forEach(function (x) { x.setAttribute("aria-checked", String(x === b)); });
-      scelto = b.dataset.valore; aggiorna();
+      scelto = b.dataset.valore; aggiorna(); foto();
     };
     gruppo.addEventListener("click", function (e) { seleziona(e.target.closest(".colore")); });
     gruppo.addEventListener("keydown", function (e) {
@@ -141,7 +157,9 @@
         btn.removeAttribute("target");
       }
     }
-    seleziona($(".colore:not([aria-disabled=true])", gruppo));
+    var dalLink = (location.hash || "").replace("#", "");
+    var iniziale = D.colori[dalLink] ? $('.colore[data-valore="' + dalLink + '"]:not([aria-disabled=true])', gruppo) : null;
+    seleziona(iniziale || $(".colore:not([aria-disabled=true])", gruppo));
     aggiorna();
   });
 
