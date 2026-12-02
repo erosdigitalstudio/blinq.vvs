@@ -1,47 +1,34 @@
 /*
   DATI DEL NEGOZIO
-  Questo è l'unico file da modificare per aggiornare disponibilità, pezzi venduti e certificati.
+  Unico file da modificare per prezzi, disponibilità e link.
+
+  Disponibilità automatica: quando il sito è su Netlify e Stripe è collegato,
+  le vendite online vengono contate da sole (funzione netlify/functions/disponibilita.js)
+  e tolte dai numeri qui sotto. Le vendite fatte fuori dal sito (es. su Telegram)
+  vanno tolte a mano da "disponibili".
 */
 window.BLINQ = {
-  drop: "001",
-  totalePezzi: 10,
   prezzo: 229,
   rate: 3,
 
-  // Link di pagamento Stripe (Payment Link). Finché è vuoto il sito invita a prenotare su Telegram.
+  // Link di pagamento Stripe (Payment Link). Finché è vuoto, il pagamento passa da Telegram.
   stripeLink: "",
 
   telegram: "blinqvvs",
   email: "info@blinqvvs.com",
 
-  // Numeri dei pezzi già venduti, es. ["01", "02"]
-  venduti: [],
-
-  // Casse disponibili (10 in tutto). Quando vendi un pezzo, togli 1 dalla cassa scelta. A 0 il modello appare come "esaurito momentaneamente".
+  // Casse a magazzino. A 0 il modello appare come "esaurito momentaneamente".
   casse: {
-    halo: {
-      nome: "halo",
-      descrizione: "Una corona di moissaniti grandi intorno al quadrante, pavé su lati e anse.",
-      disponibili: 5,
-      foto: "assets/img/cassa-halo"
-    },
-    fang: {
-      nome: "fang",
-      descrizione: "Spine in pavé rivolte verso il quadrante. Il modello che non passa inosservato.",
-      disponibili: 5,
-      foto: "assets/img/cassa-fang"
-    }
+    halo: { nome: "halo", disponibili: 5 },
+    fang: { nome: "fang", disponibili: 5 }
   },
 
-  // Colori dell orologio (GA-2100): 20 orologi, 5 per colore. Quando vendi un pezzo, togli 1 dal colore scelto.
+  // Colori dell'orologio a magazzino. A 0 il colore appare come esaurito.
   colori: {
-    nero:  { nome: "Nero total",  cinturino: "#151618", quadrante: "#22252a", disponibili: 5 },
-    bianco:{ nome: "Bianco",      cinturino: "#e8e9eb", quadrante: "#f6f6f4", disponibili: 5 },
-    blu:   { nome: "Blu navy",    cinturino: "#1d2a47", quadrante: "#202c4a", disponibili: 5 },
-    verde: { nome: "Verde oliva", cinturino: "#4b5137", quadrante: "#3f4530", disponibili: 5 }
-  },
-
-  // Registro dei pezzi venduti: modello e colore di ogni numero, mostrati nella pagina del pezzo.
-  // Esempio: "01": { cassa: "halo", colore: "nero", gra: "GRA123456789", spedito: "2027-01-15" }
-  pezzi: {}
+    nero:   { it: "Nero total",  en: "All black",  cinturino: "#151618", quadrante: "#22252a", disponibili: 4 },
+    bianco: { it: "Bianco",      en: "White",      cinturino: "#e8e9eb", quadrante: "#f6f6f4", disponibili: 4 },
+    blu:    { it: "Blu navy",    en: "Navy blue",  cinturino: "#1d2a47", quadrante: "#202c4a", disponibili: 4 },
+    verde:  { it: "Verde oliva", en: "Olive green", cinturino: "#4b5137", quadrante: "#3f4530", disponibili: 4 },
+    rosso:  { it: "Rosso",       en: "Red",        cinturino: "#96182a", quadrante: "#841420", disponibili: 4 }
+  }
 };
