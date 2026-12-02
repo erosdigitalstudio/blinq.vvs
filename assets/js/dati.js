@@ -8,7 +8,7 @@
 window.BLINQ = {
   prezzo: 229,
   // Link di pagamento SumUp da 229 €. Finché è vuoto, gli ordini passano da Telegram.
-  linkPagamento: "",
+  linkPagamento: "https://pay.sumup.com/p/s/XYADSH7N43",
 
   telegram: "blinqvvs",
   email: "info@blinqvvs.com",
