@@ -17,7 +17,12 @@
       esauritoBtn: "Esaurito momentaneamente", dimostrativa: "Immagine dimostrativa",
       avvisoEsaurito: "Questo modello è finito per ora. Scrivici su Telegram e ti avvisiamo quando torna.",
       messaggio: function (m, c) { return "Ciao! Vorrei blinq " + m + " su GA-2100 " + c.toLowerCase() + "."; },
-      copiato: "Copiato", copia: "Copia il messaggio", su: "su GA-2100"
+      copiato: "Copiato", copia: "Copia il messaggio", su: "su GA-2100",
+      invia: "Vai al pagamento", invio: "Invio in corso...",
+      ricevuto: "Ordine ricevuto. Ti portiamo al pagamento...",
+      erCampi: "Compila tutti i campi obbligatori.", erEmail: "Controlla l'indirizzo email.",
+      erPrivacy: "Per continuare accetta privacy e condizioni di vendita.",
+      erInvio: "L'ordine non è partito. Riprova tra poco o scrivici su Telegram."
     },
     en: {
       disponibile: "Available", esaurito: "Temporarily sold out", nessuno: "No colour available",
@@ -27,7 +32,12 @@
       esauritoBtn: "Temporarily sold out", dimostrativa: "Demo image",
       avvisoEsaurito: "This model is sold out for now. Message us on Telegram and we'll let you know when it's back.",
       messaggio: function (m, c) { return "Hi! I'd like blinq " + m + " on a " + c.toLowerCase() + " GA-2100."; },
-      copiato: "Copied", copia: "Copy message", su: "on GA-2100"
+      copiato: "Copied", copia: "Copy message", su: "on GA-2100",
+      invia: "Continue to payment", invio: "Sending...",
+      ricevuto: "Order received. Taking you to payment...",
+      erCampi: "Please fill in all required fields.", erEmail: "Please check your email address.",
+      erPrivacy: "To continue, accept the privacy policy and terms of sale.",
+      erInvio: "Your order didn't go through. Try again shortly or message us on Telegram."
     }
   }[L];
 
@@ -188,6 +198,13 @@
             btn.href = "pagamento.html#" + k + "-" + c;
           } else { btn.setAttribute("aria-disabled", "true"); }
         }
+        $$("[data-campo-modello]", box).forEach(function (el) { el.value = k ? "blinq " + D.casse[k].nome : ""; });
+        $$("[data-campo-colore]", box).forEach(function (el) { el.value = c ? nomeC : ""; });
+        $$("[data-campo-prezzo]", box).forEach(function (el) { el.value = euro(D.prezzo); });
+        $$("[data-invia]", box).forEach(function (el) {
+          if (disponibile) { el.disabled = false; el.textContent = T.invia + " · " + euro(D.prezzo); }
+          else { el.disabled = true; el.textContent = T.esauritoBtn; }
+        });
         if (paga) {
           var msg = $("[data-messaggio]", box), tgBox = $("[data-telegram-box]", box), intro = $("[data-intro]", box);
           if (!disponibile) { paga.setAttribute("aria-disabled", "true"); paga.textContent = T.esauritoBtn; if (tgBox) tgBox.hidden = true; }
@@ -243,6 +260,28 @@
         var t = $("[data-messaggio]", box).textContent;
         var fatto = function () { copia.textContent = T.copiato; setTimeout(function () { copia.textContent = T.copia; }, 1600); };
         if (navigator.clipboard) navigator.clipboard.writeText(t).then(fatto, function () {});
+      });
+
+      var ordine = $("[data-ordine]", box);
+      if (ordine) ordine.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var esito = $("[data-esito]", ordine), invia = $("[data-invia]", ordine);
+        esito.className = "esito"; esito.textContent = "";
+        var vuoto = $$("input[required], textarea[required]", ordine).filter(function (x) { return x.type === "checkbox" ? !x.checked : !x.value.trim(); })[0];
+        if (vuoto) { esito.classList.add("errore"); esito.textContent = vuoto.type === "checkbox" ? T.erPrivacy : T.erCampi; vuoto.focus(); return; }
+        var mail = $("input[type=email]", ordine);
+        if (!mail.checkValidity()) { esito.classList.add("errore"); esito.textContent = T.erEmail; mail.focus(); return; }
+        invia.disabled = true; invia.textContent = T.invio;
+        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(ordine)).toString() })
+          .then(function (r) {
+            if (!r.ok) throw new Error();
+            esito.classList.add("ok"); esito.textContent = T.ricevuto;
+            if (D.linkPagamento) setTimeout(function () { location.href = D.linkPagamento; }, 700);
+          })
+          .catch(function () {
+            invia.disabled = false; invia.textContent = T.invia + " · " + euro(D.prezzo);
+            esito.classList.add("errore"); esito.textContent = T.erInvio;
+          });
       });
 
       if (!scelta.k || !ok(scelta.k)) scelta.k = Object.keys(D.casse).filter(function (k) { return ok(k); })[0] || Object.keys(D.casse)[0];

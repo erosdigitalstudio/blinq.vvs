@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://blinqvvs.com/en/pagamento.html">
 <link rel="preload" href="assets/fonts/syne-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=202612020236">
+<link rel="stylesheet" href="assets/css/style.css?v=202612020411">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="blinq vvs">
 <meta property="og:title" content="Il tuo ordine · blinq vvs">
@@ -88,12 +88,29 @@
           <div><dt>Spedizione assicurata</dt><dd>Gratis</dd></div>
           <div class="totale"><dt>Totale</dt><dd data-prezzo>229 €</dd></div>
         </dl>
-        <a class="btn btn-pieno" data-paga href="#">Paga in modo sicuro</a>
-        <div class="tg-box" data-telegram-box hidden>
-          <p data-intro>Gli ordini per ora si chiudono su Telegram. Mandaci questo messaggio:</p>
-          <p class="msg" data-messaggio></p>
-          <button type="button" data-copia>Copia il messaggio</button>
-        </div>
+        <form class="modulo-ordine" name="ordine" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ordine novalidate>
+          <input type="hidden" name="form-name" value="ordine">
+          <input type="hidden" name="modello" data-campo-modello>
+          <input type="hidden" name="colore" data-campo-colore>
+          <input type="hidden" name="prezzo" data-campo-prezzo>
+          <input type="hidden" name="lingua" value="it">
+          <p hidden><label>Non compilare <input name="bot-field"></label></p>
+          <h3>Dati per la spedizione</h3>
+          <div class="campi">
+            <label class="intero">Nome e cognome<input name="nome" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Telefono<input name="telefono" type="tel" autocomplete="tel" required></label>
+            <label class="intero">Indirizzo e numero civico<input name="indirizzo" autocomplete="street-address" required></label>
+            <label>CAP<input name="cap" inputmode="numeric" autocomplete="postal-code" required></label>
+            <label>Città<input name="citta" autocomplete="address-level2" required></label>
+            <label class="intero">Provincia<input name="provincia" autocomplete="address-level1" required></label>
+            <label class="intero">Note per il corriere (facoltativo)<textarea name="note" rows="2"></textarea></label>
+          </div>
+          <label class="spunta-privacy"><input type="checkbox" name="privacy" value="si" required> Ho letto la <a href="legale.html#privacy">privacy</a> e accetto le <a href="legale.html#termini">condizioni di vendita</a>.</label>
+          <button class="btn btn-pieno" type="submit" data-invia>Vai al pagamento</button>
+          <p class="esito" role="status" data-esito></p>
+        </form>
+        <p class="muto piccolo">Preferisci scriverci? Siamo su <a class="link-freccia" data-telegram href="https://t.me/blinqvvs" target="_blank" rel="noopener">Telegram</a>.</p>
         <div class="metodi" aria-label="Metodi di pagamento"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span></div>
         <p class="sicuro"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 6V4.5a3.5 3.5 0 017 0V6M2.5 6h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Pagamento protetto da SumUp. Non vediamo né salviamo i dati della tua carta.</p>
         <ul class="garanzie">
@@ -132,7 +149,7 @@
   <span>Scrivici</span>
 </a>
 
-<script src="assets/js/dati.js?v=202612020236"></script>
-<script src="assets/js/main.js?v=202612020236"></script>
+<script src="assets/js/dati.js?v=202612020411"></script>
+<script src="assets/js/main.js?v=202612020411"></script>
 </body>
 </html>

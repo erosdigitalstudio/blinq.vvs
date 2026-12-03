@@ -468,3 +468,19 @@ img.sfuma{opacity:0}
 .principi h3{font-size:1.4rem}
 .principi p{opacity:.8}
 @media (max-width:860px){.principi{grid-template-columns:1fr}}
+
+/* modulo d'ordine */
+.modulo-ordine{display:grid;gap:14px;border-top:1px solid var(--linea-c);padding-top:18px}
+.modulo-ordine h3{font-size:1.15rem}
+.modulo-ordine .campi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.modulo-ordine label{display:grid;gap:5px;font-size:.85rem;color:var(--muto-c);min-width:0}
+.modulo-ordine .intero{grid-column:1/-1}
+.modulo-ordine input:not([type=checkbox]),.modulo-ordine textarea{width:100%;min-width:0;min-height:46px;padding:10px 14px;border:1.5px solid var(--linea-c);border-radius:10px;background:var(--bianco);color:var(--inchiostro);font:inherit;font-size:1rem}
+.modulo-ordine textarea{resize:vertical;min-height:64px}
+.modulo-ordine input:focus,.modulo-ordine textarea:focus{outline:none;border-color:var(--inchiostro)}
+.spunta-privacy{display:flex !important;grid-template-columns:none;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--muto-c)}
+.spunta-privacy input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--inchiostro)}
+.spunta-privacy a{color:var(--inchiostro)}
+.modulo-ordine .btn{width:100%;min-height:56px}
+.modulo-ordine .btn:disabled{opacity:.5;cursor:default}
+@media (max-width:480px){.modulo-ordine .campi{grid-template-columns:1fr}}
